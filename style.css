@@ -23,6 +23,7 @@ main {
 
 section {
     padding: 80px 0;
+    animation: fadeIn 0.8s ease-in-out;
 }
 
 h1, h2, h3 {
@@ -37,13 +38,16 @@ a {
     text-decoration: none;
 }
 
-/* ===== Header & Navigation ===== */
+/* ===== Header & Sticky Navigation ===== */
 
 header {
     background-color: #1f2937;
     color: white;
     text-align: center;
     padding: 25px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 header h1 {
@@ -61,7 +65,8 @@ nav ul {
     list-style: none;
     display: flex;
     justify-content: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 nav a {
@@ -74,14 +79,6 @@ nav a {
 
 nav a:hover {
     background-color: #2563eb;
-}
-
-/* ===== Sticky Navigation ===== */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 }
 
 /* ===== Home Section ===== */
@@ -117,6 +114,7 @@ header {
 
 .hero-buttons {
     margin-top: 40px;
+    text-align: center;
 }
 
 .hero-buttons a {
@@ -133,6 +131,17 @@ header {
 .hero-buttons a:hover {
     background-color: #1d4ed8;
     transform: translateY(-3px);
+}
+
+.hero-buttons a.btn-outline {
+    background-color: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.hero-buttons a.btn-outline:hover {
+    background-color: #2563eb;
+    color: white;
 }
 
 /* ===== Education Section ===== */
@@ -169,19 +178,24 @@ header {
 
 #skills {
     background-color: #f5f7fa;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
 }
 
 #skills h2 {
     text-align: center;
     font-size: 2.2rem;
     color: #1f2937;
+    grid-column: 1 / -1;
 }
 
 .skill-category {
     background-color: white;
     padding: 30px;
     border-radius: 12px;
-    margin: 30px auto;
+    margin: 0 auto;
+    width: 100%;
     max-width: 350px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     transition: 0.3s;
@@ -210,6 +224,89 @@ header {
 
 .skill-category li:last-child {
     border-bottom: none;
+}
+
+/* ===== Projects Section ===== */
+
+#projects {
+    background-color: #f5f7fa;
+}
+
+#projects h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #1f2937;
+}
+
+.project-card {
+    background-color: #ffffff;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    color: #2563eb;
+    font-size: 1.5rem;
+}
+
+.project-card p {
+    color: #4b5563;
+}
+
+.project-card code {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+}
+
+.tech-stack {
+    font-size: 0.95rem;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-links a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.project-links a.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+.project-links a.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.project-links a.btn-secondary {
+    background-color: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.project-links a.btn-secondary:hover {
+    background-color: #2563eb;
+    color: white;
 }
 
 /* ===== Certifications & Achievements Section ===== */
@@ -261,7 +358,6 @@ header {
 .achievement-card a:hover {
     background-color: #1d4ed8;
 }
-.achievement-card h3 { color: #2563eb; font-size: 1.5rem; } .achievement-card a { display: inline-block; margin-top: 15px; background-color: #2563eb; color: white; padding: 10px 20px; border-radius: 6px; font-weight: bold; transition: 0.3s; } .achievement-card a:hover { background-color: #1d4ed8; }
 
 /* ===== Contact Section ===== */
 
@@ -298,28 +394,33 @@ header {
     text-decoration: underline;
 }
 
-/* ===== Skills Layout ===== */
+/* ===== Footer ===== */
 
-#skills {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+footer {
+    background-color: #1f2937;
+    color: #d1d5db;
+    text-align: center;
+    padding: 30px 15px;
 }
 
-#skills h2 {
-    grid-column: 1 / -1;
+footer nav {
+    margin: 15px 0;
 }
 
-.skill-category {
-    margin: 0 auto;
-    width: 100%;
+footer a {
+    color: #d1d5db;
+    margin: 0 10px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
+footer a:hover {
+    color: #ffffff;
+}
 
 /* ===== Responsive Design ===== */
 
 @media (max-width: 768px) {
-
     header h1 {
         font-size: 2rem;
     }
@@ -330,7 +431,7 @@ header {
 
     nav ul {
         flex-direction: column;
-        gap: 15px;
+        gap: 10px;
     }
 
     main {
@@ -355,7 +456,12 @@ header {
         width: fit-content;
     }
 
+    #skills {
+        grid-template-columns: 1fr;
+    }
+
     .skill-category,
+    .project-card,
     .achievement-card,
     .education-item {
         width: 100%;
@@ -363,10 +469,6 @@ header {
 }
 
 /* ===== Smooth Animations ===== */
-
-section {
-    animation: fadeIn 0.8s ease-in-out;
-}
 
 @keyframes fadeIn {
     from {
